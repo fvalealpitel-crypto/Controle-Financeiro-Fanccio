@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
-import { Bell, User, Check, X, Shield, Sparkles, LogOut } from 'lucide-react';
+import React, { useState, useRef } from 'react';
+import { Bell, User, Check, X, Shield, Sparkles, LogOut, Upload, Camera, Trash2, AlertCircle } from 'lucide-react';
 import { AppNotification } from '../types';
+import { processImageFile } from '../utils/imageUtils';
 
 interface HeaderProps {
   title?: string;
@@ -27,16 +28,54 @@ export const Header: React.FC<HeaderProps> = ({
 }) => {
   const [showNotifications, setShowNotifications] = useState(false);
   const [showProfileModal, setShowProfileModal] = useState(false);
-  const [customAvatarInput, setCustomAvatarInput] = useState('');
+  const [isProcessing, setIsProcessing] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const unreadCount = notifications.filter(n => !n.read).length;
 
-  const handleAvatarSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (customAvatarInput.trim() && onUpdateUserAvatar) {
-      onUpdateUserAvatar(customAvatarInput.trim());
+  const handleFileProcess = async (file: File) => {
+    try {
+      setErrorMessage(null);
+      setIsProcessing(true);
+      const dataUrl = await processImageFile(file, 450, 450, 0.9);
+      if (onUpdateUserAvatar) {
+        onUpdateUserAvatar(dataUrl);
+      }
+      setIsProcessing(false);
       setShowProfileModal(false);
-      setCustomAvatarInput('');
+    } catch (err: any) {
+      setIsProcessing(false);
+      setErrorMessage(err.message || 'Erro ao processar imagem.');
+    }
+  };
+
+  const handleFileInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      handleFileProcess(file);
+    }
+    e.target.value = '';
+  };
+
+  const handleDragOver = (e: React.DragEvent) => {
+    e.preventDefault();
+    setIsDragging(true);
+  };
+
+  const handleDragLeave = (e: React.DragEvent) => {
+    e.preventDefault();
+    setIsDragging(false);
+  };
+
+  const handleDrop = (e: React.DragEvent) => {
+    e.preventDefault();
+    setIsDragging(false);
+    const file = e.dataTransfer.files?.[0];
+    if (file) {
+      handleFileProcess(file);
     }
   };
 
@@ -45,6 +84,7 @@ export const Header: React.FC<HeaderProps> = ({
     'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=150&auto=format&fit=crop&q=80',
     'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150&auto=format&fit=crop&q=80',
     'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80',
   ];
 
   return (
@@ -168,15 +208,35 @@ export const Header: React.FC<HeaderProps> = ({
               </button>
             </div>
 
+            {/* Hidden file input for header modal */}
+            <input
+              type="file"
+              ref={fileInputRef}
+              onChange={handleFileInputChange}
+              accept="image/*"
+              className="hidden"
+              id="header-avatar-file-input"
+            />
+
             <div className="mt-4 space-y-4">
               <div className="flex items-center gap-4">
-                <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-emerald-500 shadow-sm shrink-0">
-                  <img
-                    src={userAvatarUrl}
-                    alt="Current Avatar"
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover"
-                  />
+                <div className="relative group">
+                  <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-emerald-500 shadow-sm shrink-0 bg-slate-100">
+                    <img
+                      src={userAvatarUrl}
+                      alt="Current Avatar"
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => fileInputRef.current?.click()}
+                    title="Escolher foto do dispositivo"
+                    className="absolute -bottom-1 -right-1 w-6 h-6 bg-emerald-500 hover:bg-emerald-400 text-slate-950 border-2 border-white rounded-full flex items-center justify-center shadow-md transition-transform hover:scale-110 cursor-pointer"
+                  >
+                    <Camera className="w-3 h-3" />
+                  </button>
                 </div>
                 <div>
                   <h4 className="font-bold text-slate-900">{userName}</h4>
@@ -187,17 +247,56 @@ export const Header: React.FC<HeaderProps> = ({
                 </div>
               </div>
 
+              {/* Upload from Device Box */}
+              <div
+                onDragOver={handleDragOver}
+                onDragLeave={handleDragLeave}
+                onDrop={handleDrop}
+                onClick={() => fileInputRef.current?.click()}
+                className={`border-2 border-dashed rounded-2xl p-4 text-center transition-all cursor-pointer flex flex-col items-center justify-center gap-2 ${
+                  isDragging
+                    ? 'border-emerald-500 bg-emerald-50/70'
+                    : 'border-slate-200 bg-slate-50 hover:bg-slate-100/80 hover:border-emerald-400'
+                }`}
+              >
+                <div className="w-10 h-10 rounded-xl bg-white shadow-2xs border border-slate-100 flex items-center justify-center text-emerald-600">
+                  {isProcessing ? (
+                    <Sparkles className="w-5 h-5 animate-spin text-emerald-600" />
+                  ) : (
+                    <Upload className="w-5 h-5" />
+                  )}
+                </div>
+
+                <div>
+                  <p className="text-xs font-bold text-slate-800">
+                    {isProcessing
+                      ? 'Processando imagem...'
+                      : 'Carregar Foto do Computador ou Celular'}
+                  </p>
+                  <p className="text-[10px] text-slate-500 mt-0.5">
+                    Galeria, Câmera, JPG, PNG (arraste ou clique)
+                  </p>
+                </div>
+              </div>
+
+              {errorMessage && (
+                <div className="bg-rose-50 border border-rose-200 text-rose-700 text-xs p-2.5 rounded-xl flex items-center gap-2">
+                  <AlertCircle className="w-4 h-4 shrink-0" />
+                  <span>{errorMessage}</span>
+                </div>
+              )}
+
               <div>
                 <label className="text-xs font-semibold text-slate-700 block mb-2">
-                  Escolher avatar rápido:
+                  Ou escolha um avatar rápido:
                 </label>
-                <div className="flex gap-3">
+                <div className="flex gap-2.5 flex-wrap">
                   {sampleAvatars.map((url, idx) => (
                     <button
                       key={idx}
                       type="button"
                       onClick={() => onUpdateUserAvatar && onUpdateUserAvatar(url)}
-                      className={`w-12 h-12 rounded-full overflow-hidden border-2 transition-transform hover:scale-105 ${
+                      className={`w-10 h-10 rounded-full overflow-hidden border-2 transition-transform hover:scale-105 ${
                         userAvatarUrl === url ? 'border-emerald-500 ring-2 ring-emerald-200' : 'border-slate-200'
                       }`}
                     >
@@ -247,33 +346,15 @@ export const Header: React.FC<HeaderProps> = ({
                 </div>
               </div>
 
-              <form onSubmit={handleAvatarSubmit} className="space-y-3 pt-2">
-                <label className="text-xs font-semibold text-slate-700 block">
-                  Ou insira a URL de uma imagem personalizada:
-                </label>
-                <input
-                  type="url"
-                  placeholder="https://exemplo.com/minha-foto.jpg"
-                  value={customAvatarInput}
-                  onChange={(e) => setCustomAvatarInput(e.target.value)}
-                  className="w-full text-sm px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                />
-                <div className="flex justify-end gap-2 pt-2">
-                  <button
-                    type="button"
-                    onClick={() => setShowProfileModal(false)}
-                    className="px-4 py-2 text-sm text-slate-600 hover:bg-slate-100 rounded-xl"
-                  >
-                    Fechar
-                  </button>
-                  <button
-                    type="submit"
-                    className="px-4 py-2 text-sm bg-emerald-600 hover:bg-emerald-700 text-white font-medium rounded-xl transition-colors shadow-xs"
-                  >
-                    Salvar Imagem
-                  </button>
-                </div>
-              </form>
+              <div className="flex justify-end pt-1">
+                <button
+                  type="button"
+                  onClick={() => setShowProfileModal(false)}
+                  className="px-4 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer"
+                >
+                  Fechar
+                </button>
+              </div>
             </div>
           </div>
         </div>
