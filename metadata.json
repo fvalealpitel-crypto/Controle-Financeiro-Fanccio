@@ -1,0 +1,6 @@
+{
+  "name": "Controle Financeiro & Lumina",
+  "description": "Aplicativo de gestão financeira e investimentos com edição de lucro mensal, patrimônio total, rentabilidade, perfil completo do usuário, carteira de ativos, fluxo de caixa e relatórios de metas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

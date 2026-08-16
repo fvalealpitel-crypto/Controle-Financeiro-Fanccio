@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-page: #f1f5f9;
+    --bg-card: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --border-subtle: #e2e8f0;
+  }
+
+  .dark {
+    --bg-page: #07090e;
+    --bg-card: #111722;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --border-subtle: #1e293b;
+    color-scheme: dark;
+  }
+}
+
+/* Global dark mode styling */
+.dark body {
+  background-color: #07090e;
+  color: #f8fafc;
+}
+
+.dark .bg-white {
+  background-color: #111722 !important;
+}
+
+.dark .bg-white\/95 {
+  background-color: rgba(17, 23, 34, 0.96) !important;
+}
+
+.dark .bg-slate-50 {
+  background-color: #0b0f17 !important;
+}
+
+.dark .bg-slate-100 {
+  background-color: #172030 !important;
+}
+
+.dark .bg-slate-100\/70 {
+  background-color: #07090e !important;
+}
+
+.dark .border-slate-100,
+.dark .border-slate-200,
+.dark .border-slate-200\/80 {
+  border-color: #1e293b !important;
+}
+
+.dark .text-slate-900,
+.dark .text-slate-800 {
+  color: #f8fafc !important;
+}
+
+.dark .text-slate-700,
+.dark .text-slate-600 {
+  color: #cbd5e1 !important;
+}
+
+.dark .text-slate-500,
+.dark .text-slate-400 {
+  color: #94a3b8 !important;
+}
+
+/* Accents in dark mode */
+.dark .bg-emerald-50 {
+  background-color: rgba(6, 78, 59, 0.35) !important;
+}
+
+.dark .bg-emerald-100,
+.dark .bg-emerald-100\/80 {
+  background-color: rgba(6, 78, 59, 0.55) !important;
+}
+
+.dark .text-emerald-700,
+.dark .text-emerald-800,
+.dark .text-emerald-900,
+.dark .text-\[\#006747\],
+.dark .text-\[\#046a38\] {
+  color: #52e89d !important;
+}
+
+.dark .text-emerald-600 {
+  color: #34d399 !important;
+}
+
+.dark .border-emerald-200,
+.dark .border-emerald-100 {
+  border-color: rgba(16, 185, 129, 0.25) !important;
+}
+
+.dark .bg-rose-50,
+.dark .bg-red-50 {
+  background-color: rgba(159, 18, 57, 0.3) !important;
+}
+
+.dark .text-rose-700,
+.dark .text-red-700,
+.dark .text-red-600 {
+  color: #fb7185 !important;
+}
+
+.dark .bg-amber-50 {
+  background-color: rgba(120, 53, 15, 0.3) !important;
+}
+
+.dark .text-amber-700,
+.dark .text-amber-600 {
+  color: #fbbf24 !important;
+}
+
+.dark .bg-blue-50 {
+  background-color: rgba(30, 58, 138, 0.3) !important;
+}
+
+.dark .text-blue-700,
+.dark .text-blue-600 {
+  color: #60a5fa !important;
+}
+
+/* Inputs, Selects, and Textareas */
+.dark input:not([type="checkbox"]):not([type="radio"]),
+.dark select,
+.dark textarea {
+  background-color: #0c111a !important;
+  color: #f8fafc !important;
+  border-color: #263347 !important;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #64748b !important;
+}
+
+.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #1e293b !important;
+}
+
+.dark .shadow-sm,
+.dark .shadow-xs,
+.dark .shadow-md,
+.dark .shadow-lg,
+.dark .shadow-xl {
+  box-shadow: 0 4px 24px -2px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Navigation and Header Overrides */
+.dark header {
+  background-color: rgba(17, 23, 34, 0.95) !important;
+  border-bottom-color: #1e293b !important;
+}
+
+.dark nav {
+  background-color: rgba(17, 23, 34, 0.95) !important;
+  border-top-color: #1e293b !important;
+}
+
+/* Light / Dark transitions */
+* {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}

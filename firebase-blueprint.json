@@ -1,0 +1,64 @@
+{
+  "entities": {
+    "UserProfile": {
+      "collection": "users",
+      "fields": {
+        "email": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "role": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "investorProfile": { "type": "string" },
+        "monthlyIncome": { "type": "number" },
+        "monthlySavingsTarget": { "type": "number" },
+        "targetNetWorth": { "type": "number" },
+        "currency": { "type": "string" },
+        "hideValuesByDefault": { "type": "boolean" },
+        "twoFactorEnabled": { "type": "boolean" },
+        "notificationsEnabled": { "type": "boolean" },
+        "theme": { "type": "string" },
+        "bio": { "type": "string" }
+      }
+    },
+    "Transaction": {
+      "collection": "transactions",
+      "fields": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "type": { "type": "string" },
+        "amount": { "type": "number" },
+        "paymentMethod": { "type": "string" },
+        "date": { "type": "string" },
+        "status": { "type": "string" },
+        "iconType": { "type": "string" }
+      }
+    },
+    "Asset": {
+      "collection": "assets",
+      "fields": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "ticker": { "type": "string" },
+        "type": { "type": "string" },
+        "typeName": { "type": "string" },
+        "portfolioPercentage": { "type": "number" },
+        "value": { "type": "number" },
+        "changePercentage": { "type": "number" },
+        "iconType": { "type": "string" }
+      }
+    },
+    "FinancialGoal": {
+      "collection": "goals",
+      "fields": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "currentAmount": { "type": "number" },
+        "targetAmount": { "type": "number" },
+        "deadline": { "type": "string" },
+        "category": { "type": "string" },
+        "color": { "type": "string" }
+      }
+    }
+  }
+}
