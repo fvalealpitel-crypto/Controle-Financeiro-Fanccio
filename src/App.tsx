@@ -754,9 +754,13 @@ export default function App() {
           {currentScreen === 'reports' && (
             <ReportsScreen
               reportsData={monthlyReports}
+              transactions={transactions}
               goals={goals}
               onOpenNewGoal={() => setIsNewGoalOpen(true)}
               onSelectGoal={(goal) => setSelectedGoal(goal)}
+              onOpenNewTransaction={() => setIsNewTxOpen(true)}
+              onSelectTransaction={(tx) => setSelectedTx(tx)}
+              onUpdateGoal={handleUpdateGoal}
             />
           )}
 

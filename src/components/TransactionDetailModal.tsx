@@ -25,6 +25,7 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
   const [editCategory, setEditCategory] = useState('');
   const [editPaymentMethod, setEditPaymentMethod] = useState('');
   const [editStatus, setEditStatus] = useState<'completed' | 'processing' | 'pending'>('completed');
+  const [editDate, setEditDate] = useState('');
 
   useEffect(() => {
     if (transaction) {
@@ -34,6 +35,7 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
       setEditCategory(transaction.category);
       setEditPaymentMethod(transaction.paymentMethod);
       setEditStatus(transaction.status);
+      setEditDate(transaction.date || '');
       setIsEditing(false);
     }
   }, [transaction]);
@@ -65,6 +67,7 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
       type: editType,
       category: editCategory,
       paymentMethod: editPaymentMethod,
+      date: editDate.trim() || transaction.date,
       status: editStatus,
       iconType,
     };
@@ -169,7 +172,7 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
               </p>
             </div>
 
-            {/* Categoria */}
+            {/* Categoria e Data */}
             <div className="grid grid-cols-2 gap-2">
               <div>
                 <label className="text-xs font-bold text-slate-700 block mb-1">Categoria</label>
@@ -181,6 +184,20 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
                 />
               </div>
               <div>
+                <label className="text-xs font-bold text-slate-700 block mb-1">Data / Período</label>
+                <input
+                  type="text"
+                  placeholder="YYYY-MM-DD ou texto"
+                  value={editDate}
+                  onChange={(e) => setEditDate(e.target.value)}
+                  className="w-full text-xs px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                />
+              </div>
+            </div>
+
+            {/* Forma de Pagto e Status */}
+            <div className="grid grid-cols-2 gap-2">
+              <div>
                 <label className="text-xs font-bold text-slate-700 block mb-1">Forma de Pagto</label>
                 <input
                   type="text"
@@ -188,6 +205,17 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
                   onChange={(e) => setEditPaymentMethod(e.target.value)}
                   className="w-full text-xs px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500"
                 />
+              </div>
+              <div>
+                <label className="text-xs font-bold text-slate-700 block mb-1">Status</label>
+                <select
+                  value={editStatus}
+                  onChange={(e) => setEditStatus(e.target.value as any)}
+                  className="w-full text-xs px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white"
+                >
+                  <option value="completed">Concluído</option>
+                  <option value="processing">Processando / Agendado</option>
+                </select>
               </div>
             </div>
 

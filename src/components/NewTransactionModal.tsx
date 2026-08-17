@@ -19,6 +19,7 @@ export const NewTransactionModal: React.FC<NewTransactionModalProps> = ({
   const [category, setCategory] = useState('Receitas Operacionais');
   const [paymentMethod, setPaymentMethod] = useState('Transferência Bancária');
   const [status, setStatus] = useState<'completed' | 'processing'>('completed');
+  const [txDate, setTxDate] = useState(() => new Date().toISOString().slice(0, 10));
 
   if (!isOpen) return null;
 
@@ -45,7 +46,7 @@ export const NewTransactionModal: React.FC<NewTransactionModalProps> = ({
       type,
       amount: parsedAmount,
       paymentMethod,
-      date: 'Hoje, ' + new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'short' }).format(new Date()),
+      date: txDate || new Date().toISOString().slice(0, 10),
       status,
       iconType,
     };
@@ -138,6 +139,55 @@ export const NewTransactionModal: React.FC<NewTransactionModalProps> = ({
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
                 className="w-full text-sm pl-11 pr-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 font-bold"
+              />
+            </div>
+          </div>
+
+          {/* Categoria e Data */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label className="text-xs font-semibold text-slate-700 block mb-1">
+                Categoria
+              </label>
+              <select
+                value={category}
+                onChange={(e) => setCategory(e.target.value)}
+                className="w-full text-sm px-3 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white"
+              >
+                {type === 'income' ? (
+                  <>
+                    <option value="Receitas Operacionais">Receitas Operacionais</option>
+                    <option value="Salário & Pró-Labore">Salário & Pró-Labore</option>
+                    <option value="Dividendos & Rendimentos">Dividendos & Rendimentos</option>
+                    <option value="Vendas & Clientes">Vendas & Clientes</option>
+                    <option value="Serviços Prestados">Serviços Prestados</option>
+                    <option value="Outras Receitas">Outras Receitas</option>
+                  </>
+                ) : (
+                  <>
+                    <option value="TI & Ferramentas">TI & Ferramentas</option>
+                    <option value="Moradia & Aluguel">Moradia & Aluguel</option>
+                    <option value="Impostos & Tributos">Impostos & Tributos</option>
+                    <option value="Alimentação & Mercado">Alimentação & Mercado</option>
+                    <option value="Transporte & Veículo">Transporte & Veículo</option>
+                    <option value="Lazer & Viagens">Lazer & Viagens</option>
+                    <option value="Saúde & Bem-estar">Saúde & Bem-estar</option>
+                    <option value="Outras Despesas">Outras Despesas</option>
+                  </>
+                )}
+              </select>
+            </div>
+
+            <div>
+              <label className="text-xs font-semibold text-slate-700 block mb-1">
+                Data do Lançamento
+              </label>
+              <input
+                type="date"
+                required
+                value={txDate}
+                onChange={(e) => setTxDate(e.target.value)}
+                className="w-full text-sm px-3 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white font-medium"
               />
             </div>
           </div>
